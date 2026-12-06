@@ -1355,21 +1355,25 @@
       </div>
 
       <!-- Order Submission Success Message -->
-      <div id="orderSuccessBox" class="success-card section-hidden">
-        <div class="success-icon">
-          <i class="fa-solid fa-check"></i>
-        </div>
-        <h3>Thank You! Your Order Has Been Submitted.</h3>
-        <p id="successMessageText"></p>
-        <div class="success-actions">
-          <button class="back-home-btn" onclick="navigateTo('home')">
-            <i class="fa-solid fa-house"></i> Back to Main Website
-          </button>
-          <button class="btn-contact btn-phone" style="border:none; cursor:pointer;" onclick="navigateTo('view')">
-            <i class="fa-solid fa-magnifying-glass"></i> View Order
-          </button>
-        </div>
-      </div>
+<div id="orderSuccessBox" class="success-card section-hidden">
+  <div class="success-icon">
+    <i class="fa-solid fa-check"></i>
+  </div>
+  <h3>Order Submitted Successfully!</h3>
+  <p id="successMessageText">
+    Thank you! Your order has been submitted successfully. Your order will be confirmed once you submit the payment to the Class Representative.<br><br>
+    To check the current status of your order, click the <strong>View Order</strong> button from the website menu bar.
+  </p>
+  <div class="success-actions">
+    <button class="back-home-btn" onclick="navigateTo('home')">
+      <i class="fa-solid fa-house"></i> Back to Main Website
+    </button>
+    <button class="btn-contact btn-phone" style="border:none; cursor:pointer;" onclick="navigateTo('view')">
+      <i class="fa-solid fa-magnifying-glass"></i> View Order
+    </button>
+  </div>
+</div>
+
     </section>
 
     <!-- 3. VIEW ORDER SECTION -->
