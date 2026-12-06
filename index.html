@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGDC Accounting | Batch T-Shirt Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --primary-dark: #092627;
+      --accent: #e2703a;
+      --accent-hover: #c95b27;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bkash: #e2136e;
+      --whatsapp: #25d366;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .college-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 2px;
+      border: 2px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* 3-Dot Menu */
+    .menu-wrapper {
+      position: relative;
+    }
+
+    .three-dot-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .three-dot-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: 52px;
+      background: #ffffff;
+      min-width: 190px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 1100;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .dropdown-menu.show {
+      display: flex;
+    }
+
+    .dropdown-menu button {
+      background: none;
+      border: none;
+      padding: 13px 18px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+
+    .dropdown-menu button:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .dropdown-menu button:not(:last-child) {
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 16px;
+    }
+
+    .section-hidden {
+      display: none !important;
+    }
+
+    /* ================= HOME SECTION ================= */
+    .hero-title-box {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-title-box h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Image Slider with Auto + Hand Scrolling */
+    .slider-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .slider-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      border-radius: 12px;
+      height: 380px;
+      background: #e2e8f0;
+      cursor: grab;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .slider-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slider-track:active {
+      cursor: grabbing;
+    }
+
+    .slide-item {
+      min-width: 100%;
+      width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      user-select: none;
+    }
+
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      background: var(--primary);
+      width: 24px;
+      border-radius: 6px;
+    }
+
+    /* T-Shirt Description Card */
+    .product-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .product-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .product-header h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-tag {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .spec-item {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .spec-item strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .order-now-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent) 0%, #d95d24 100%);
+      color: #ffffff;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(226, 112, 58, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .order-now-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(226, 112, 58, 0.4);
+    }
+
+    /* ================= QUERY BOX ================= */
+    .query-section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .query-text h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .query-text p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .query-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-contact {
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      transition: 0.2s;
+    }
+
+    .btn-whatsapp {
+      background: #1ebe5d;
+    }
+    .btn-whatsapp:hover {
+      background: #179b4b;
+    }
+
+    .btn-phone {
+      background: var(--primary);
+    }
+    .btn-phone:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ================= ORDER FORM SECTION ================= */
+    .form-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .form-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-top-bar h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .back-home-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-home-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .form-section-block {
+      margin-bottom: 26px;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .form-section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-with-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-icon-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .info-icon-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group small {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.1);
+    }
+
+    /* Payment Amount Banner */
+    .amount-display-box {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .amount-display-box span {
+      font-weight: 600;
+      color: #065f46;
+      font-size: 0.95rem;
+    }
+
+    .amount-display-box strong {
+      font-size: 1.4rem;
+      color: #047857;
+    }
+
+    /* Direct CR Payment Notice (When Bkash is disabled) */
+    .cr-direct-notice {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      padding: 18px 20px;
+      color: #78350f;
+      font-size: 1rem;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .cr-direct-notice strong {
+      color: #92400e;
+      font-weight: 800;
+    }
+
+    /* Payment Method Cards (Shown only when ENABLE_BKASH_PAYMENT === true) */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pay-option {
+      border: 2px solid var(--border);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .pay-option img {
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .pay-option i {
+      font-size: 2rem;
+      color: #16a34a;
+    }
+
+    .pay-option span {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .pay-option.selected-bkash {
+      border-color: var(--bkash);
+      background: #fdf2f8;
+    }
+
+    .pay-option.selected-cash {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    /* Bkash Details Box */
+    .bkash-box {
+      background: #fff1f7;
+      border: 1.5px solid #f9a8d4;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .bkash-instruction-top {
+      font-size: 0.92rem;
+      color: #831843;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .bkash-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #fbcfe8;
+      margin-bottom: 12px;
+    }
+
+    .bkash-num-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--bkash);
+      letter-spacing: 0.5px;
+      user-select: all;
+    }
+
+    .copy-btn {
+      background: var(--bkash);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+    }
+
+    .bkash-payable-info {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #9d174d;
+      margin-bottom: 10px;
+    }
+
+    .bkash-payable-info small {
+      font-weight: 500;
+      font-size: 0.82rem;
+      color: #be185d;
+    }
+
+    .bkash-instruction-bottom {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed #f9a8d4;
+    }
+
+    .handcash-box {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 12px;
+      padding: 18px;
+      color: #854d0e;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Success Message Card */
+    .success-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 18px;
+    }
+
+    .success-card h3 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .success-card p {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.65;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= SLEEVE INFO POPUP MODAL ================= */
+    .sleeve-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .sleeve-modal-backdrop.open {
+      display: flex;
+    }
+
+    .sleeve-modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .sleeve-modal-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sleeve-modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .sleeve-modal-close {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .sleeve-modal-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .sleeve-preview-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .sleeve-preview-box img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #e2e8f0;
+    }
+
+    .sleeve-preview-box h4 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .sleeve-preview-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ================= VIEW ORDER SECTION ================= */
+    .search-box-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .order-result-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .status-banner {
+      padding: 18px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border: 1.5px solid transparent;
+    }
+
+    .status-pending {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #854d0e;
+    }
+
+    .status-confirmed {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .status-rejected {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #7f1d1d;
+    }
+
+    .status-ready {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .status-delivered {
+      background: #f3e8ff;
+      border-color: #a855f7;
+      color: #581c87;
+    }
+
+    .status-badge-pill {
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .detail-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+
+    .detail-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .detail-box strong {
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .admin-note-box {
+      margin-top: 14px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 28px 18px;
+      margin-top: 40px;
+      font-size: 0.86rem;
+    }
+
+    .footer-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .caution-alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      border-left: 5px solid #ef4444;
+      padding: 16px 18px;
+      border-radius: 12px;
+      line-height: 1.6;
+      color: #fecaca;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .caution-alert-icon {
+      color: #f87171;
+      font-size: 1.45rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .caution-alert-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fca5a5;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .caution-alert p + p {
+      margin-top: 8px;
+    }
+
+    .dev-credit {
+      text-align: center;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      padding-top: 6px;
+    }
+
+    .dev-credit a {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .dev-credit a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .brand-text h1 { font-size: 0.98rem; }
+      .brand-text p { font-size: 0.78rem; }
+      .slider-track { height: 250px; }
+      .payment-methods,
+      .sleeve-modal-body { grid-template-columns: 1fr; }
+      .hero-title-box h2 { font-size: 1.32rem; }
+      .caution-alert { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="header-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/bn/a/a4/%E0%A6%A8%E0%A6%BF%E0%A6%89_%E0%A6%97%E0%A6%AD%E0%A6%83_%E0%A6%A1%E0%A6%BF%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%B2%E0%A7%87%E0%A6%9C%2C_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80.jpeg"
+          onerror="this.onerror=null; this.src='1.jpg';"
+          alt="NGDC Logo"
+          class="college-logo"
+        />
+        <div class="brand-text">
+          <h1>New Govt. Degree College, Rajshahi</h1>
+          <p>Department of Accounting</p>
+        </div>
+      </div>
+
+      <div class="menu-wrapper">
+        <button class="three-dot-btn" id="menuToggle" aria-label="Menu">
+          <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+        <div class="dropdown-menu" id="dropdownMenu">
+          <button onclick="navigateTo('order')">
+            <i class="fa-solid fa-shirt"></i> Order T-Shirt
+          </button>
+          <button onclick="navigateTo('view')">
+            <i class="fa-solid fa-magnifying-glass"></i> View Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- 1. HOME SECTION -->
+    <section id="homeSection">
+      <div class="hero-title-box">
+        <h2>Department T-Shirt Ordering & Management System</h2>
+        <div class="deadline-badge">
+          <i class="fa-regular fa-clock"></i> Last Date of Order: 7 December, 2026
+        </div>
+      </div>
+
+      <!-- Auto + Hand Scrolling Slider (1.png, 2.jpg & 3.jpeg) -->
+      <div class="slider-card">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide-item">
+            <img src="1.png" alt="Half Sleeve T-Shirt Design" />
+          </div>
+          <div class="slide-item">
+            <img src="2.jpg" alt="Full Sleeve T-Shirt Design" />
+          </div>
+          <div class="slide-item">
+            <img src="3.jpeg" alt="Batch T-Shirt Showcase" />
+          </div>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+
+      <!-- T-Shirt Description -->
+      <div class="product-card">
+        <div class="product-header">
+          <h3>NGDC Accounting Department Batch T-Shirt</h3>
+          <div class="price-tag">Price: 350 – 400 BDT</div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span>Fabric</span>
+            <strong>100% Cotton</strong>
+          </div>
+          <div class="spec-item">
+            <span>GSM</span>
+            <strong>220 GSM</strong>
+          </div>
+          <div class="spec-item">
+            <span>Fit</span>
+            <strong>Oversized</strong>
+          </div>
+          <div class="spec-item">
+            <span>Available Sizes</span>
+            <strong>S, M, L, XL, XXL, 3XL</strong>
+          </div>
+        </div>
+
+        <button class="order-now-btn" onclick="navigateTo('order')">
+          <i class="fa-solid fa-cart-shopping"></i> Order Now
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. ORDER FORM SECTION -->
+    <section id="orderSection" class="section-hidden">
+      <div class="form-card" id="orderFormContainer">
+        <div class="form-top-bar">
+          <h2><i class="fa-solid fa-file-signature"></i> Batch T-Shirt Order Form</h2>
+          <button type="button" class="back-home-btn" onclick="navigateTo('home')">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+          </button>
+        </div>
+
+        <form id="tshirtOrderForm">
+          <!-- 1. Personal Information -->
+          <div class="form-section-block">
+            <div class="form-section-title">
+              <i class="fa-solid fa-user"></i> 1. Personal Information
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name (English) *</label>
+                <input type="text" id="fullName" placeholder="Enter your full name in English" required />
+              </div>
+
+              <div class="form-group">
+                <label for="classRoll">Class Roll *</label>
+                <input type="number" id="classRoll" placeholder="e.g. 202412345" required />
+                <small>Must be 9 digits</small>
+              </div>
+
+              <div class="form-group">
+                <label for="academicSession">Academic Session *</label>
+                <select id="academicSession" required>
+                  <option value="">Select your session</option>
+                  <option value="2024-2025">2024–2025</option>
+                  <option value="2025-2026">2025–2026</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="mobileNumber">Mobile Number *</label>
+                <input type="number" id="mobileNumber" placeholder="11-digit mobile number" required />
+                <small>Must be 11 digits (e.g. 01XXXXXXXXX)</small>
+              </div>
+
+              <div class="form-group">
+                <label for="whatsappNumber">WhatsApp Number *</label>
+                <input type="number" id="whatsappNumber" placeholder="e.g. 01577437152" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. T-Shirt Information -->
+          <div class="form-section-block">
+            <div class="form-section-title">
+              <i class="fa-solid fa-shirt"></i> 2. T-Shirt Information
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="displayName">Display Name *</label>
+                <input type="text" id="displayName" placeholder="Name printed on back of T-shirt" required />
+                <small>English letters only.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="tshirtNumber">T-Shirt Number *</label>
+                <input type="number" id="tshirtNumber" placeholder="Number printed on back (e.g. 10)" required />
+                <small>Numbers only.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="tshirtSize">T-Shirt Size *</label>
+                <select id="tshirtSize" required>
+                  <option value="">Select size</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                  <option value="3XL">3XL</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <div class="label-with-info">
+                  <label for="sleeveType">Sleeve Type *</label>
+                  <button type="button" class="info-icon-btn" onclick="openSleeveInfoModal()" title="View Half & Full Sleeve Photos" aria-label="Sleeve Type Info">
+                    <i class="fa-solid fa-info"></i>
+                  </button>
+                </div>
+                <select id="sleeveType" required onchange="updatePricing()">
+                  <option value="" selected>Select now</option>
+                  <option value="Half Sleeve">Half Sleeve (350 BDT)</option>
+                  <option value="Full Sleeve">Full Sleeve (400 BDT)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Payment Information (Shown after selecting Sleeve Type) -->
+          <div class="form-section-block section-hidden" id="paymentSectionBlock">
+            <div class="form-section-title">
+              <i class="fa-solid fa-wallet"></i> 3. Payment Information
+            </div>
+
+            <!-- Dynamic Amount Banner -->
+            <div class="amount-display-box">
+              <span>T-Shirt Payable Amount (<span id="selectedSleeveLabel">-</span>):</span>
+              <strong id="baseAmountText">0 tk</strong>
+            </div>
+
+            <!-- Default Direct CR Payment Notice (Active when ENABLE_BKASH_PAYMENT === false) -->
+            <div id="directCrPaymentBox" class="cr-direct-notice">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+              You have to pay <strong id="crPayableAmountText">0</strong> tk to the Class Representative (CR). Please pay the TK to confirm your order.
+            </div>
+
+            <!-- Bkash & Method Selector (Hidden by default until ENABLE_BKASH_PAYMENT = true) -->
+            <div id="bkashFeatureWrapper" class="section-hidden">
+              <label style="display:block; font-weight:600; font-size:0.9rem; margin-bottom:10px;">Select Payment Method *</label>
+              <div class="payment-methods">
+                <div class="pay-option selected-bkash" id="optBkash" onclick="selectPaymentMethod('Bkash')">
+                  <img src="https://freelogopng.com/images/all_img/1656234745bkash-app-logo-png.png" alt="Bkash Logo" />
+                  <span>Bkash</span>
+                </div>
+
+                <div class="pay-option" id="optHandCash" onclick="selectPaymentMethod('Hand Cash')">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  <span>Hand Cash</span>
+                </div>
+              </div>
+
+              <div id="bkashDetailsContainer" class="bkash-box">
+                <div class="bkash-instruction-top">
+                  <i class="fa-solid fa-circle-info"></i> Please Send Money to the Bkash Personal number below:
+                </div>
+
+                <div class="bkash-number-row">
+                  <span class="bkash-num-text" id="bkashMerchantNum">01577-437152</span>
+                  <button type="button" class="copy-btn" id="copyBtn" onclick="copyBkashNumber()">
+                    <i class="fa-regular fa-copy" id="copyIcon"></i> <span id="copyBtnText">Copy Number</span>
+                  </button>
+                </div>
+
+                <div class="bkash-payable-info">
+                  Total Payable: <span id="bkashTotalAmount">0 tk</span>
+                </div>
+
+                <div class="bkash-instruction-bottom">
+                  Send Money <strong id="bkashInstructionAmount">0 tk</strong> to the number above, copy the Transaction ID, and enter it in the form below.
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="senderBkash">Bkash Number *</label>
+                    <input type="number" id="senderBkash" placeholder="Your Bkash account number" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="trxId">Trx ID *</label>
+                    <input type="text" id="trxId" placeholder="Enter Transaction ID" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="paidAmount">Paid Amount (BDT) *</label>
+                    <input type="number" id="paidAmount" placeholder="e.g. 350 or 400" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="handCashDetailsContainer" class="handcash-box section-hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i> You need to pay <strong id="handCashAmountText">0 tk</strong> to the class representative before <strong>6 December, 2026</strong>. Otherwise Your order will be rejected.
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitOrderBtn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Submission Success Message -->
+      <div id="orderSuccessBox" class="success-card section-hidden">
+        <div class="success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3>Order Submitted Successfully!</h3>
+        <p id="successMessageText">
+          Thank you! Your order has been submitted successfully. Your order will be confirmed once you submit the payment to the Class Representative.<br><br>
+          To check the current status of your order, click the <strong>View Order</strong> button from the website menu bar.
+        </p>
+        <div class="success-actions">
+          <button class="back-home-btn" onclick="navigateTo('home')">
+            <i class="fa-solid fa-house"></i> Back to Main Website
+          </button>
+          <button class="btn-contact btn-phone" style="border:none; cursor:pointer;" onclick="navigateTo('view')">
+            <i class="fa-solid fa-magnifying-glass"></i> View Order
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 3. VIEW ORDER SECTION -->
+    <section id="viewSection" class="section-hidden">
+      <div class="search-box-card">
+        <div class="form-top-bar">
+          <h2><i class="fa-solid fa-receipt"></i> Track & View Your Order</h2>
+          <button type="button" class="back-home-btn" onclick="navigateTo('home')">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+          </button>
+        </div>
+
+        <form id="searchOrderForm">
+          <div class="form-grid" style="margin-bottom: 16px;">
+            <div class="form-group">
+              <label for="searchRoll">Class Roll *</label>
+              <input type="number" id="searchRoll" placeholder="Enter your 9-digit Class Roll" required />
+            </div>
+
+            <div class="form-group">
+              <label for="searchMobile">Mobile Number *</label>
+              <input type="number" id="searchMobile" placeholder="Enter your 11-digit Mobile Number" required />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="searchOrderBtn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search Order
+          </button>
+        </form>
+      </div>
+
+      <div id="orderResultsContainer"></div>
+    </section>
+
+    <!-- ================= FOR MORE QUERY ================= -->
+    <div class="query-section">
+      <div class="query-text">
+        <h4>For more query,</h4>
+        <p>Contact us directly via WhatsApp or Phone call: <strong>01577-437152</strong></p>
+      </div>
+      <div class="query-buttons">
+        <a href="https://wa.me/8801577437152" target="_blank" rel="noopener noreferrer" class="btn-contact btn-whatsapp">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="tel:01577437152" class="btn-contact btn-phone">
+          <i class="fa-solid fa-phone"></i> Call Now
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= SLEEVE INFO POPUP MODAL ================= -->
+  <div class="sleeve-modal-backdrop" id="sleeveInfoModal" onclick="closeSleeveInfoModal()">
+    <div class="sleeve-modal-card" onclick="event.stopPropagation()">
+      <div class="sleeve-modal-header">
+        <h3><i class="fa-solid fa-shirt"></i> Sleeve Type Guide</h3>
+        <button type="button" class="sleeve-modal-close" onclick="closeSleeveInfoModal()" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="sleeve-modal-body">
+        <div class="sleeve-preview-box">
+          <img src="1.png" alt="Half Sleeve T-Shirt" />
+          <h4>Half Sleeve</h4>
+          <p>Price: 350 BDT</p>
+        </div>
+        <div class="sleeve-preview-box">
+          <img src="2.jpg" alt="Full Sleeve T-Shirt" />
+          <h4>Full Sleeve</h4>
+          <p>Price: 400 BDT</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-container">
+      <div class="caution-alert" role="alert">
+        <div class="caution-alert-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <span class="caution-alert-title">Important Notice & Caution</span>
+          <p>“This is not an official website of NGDC or the Department of Accounting, NGDC.</p>
+          <p>This website is independently developed and intended solely for the ordering and management of NGDC Accounting Department Batch T-Shirts. It is not affiliated with, endorsed by, or officially operated by NGDC or its Department of Accounting."</p>
+        </div>
+      </div>
+
+      <div class="dev-credit">
+        Designed & Developed by, <a href="https://www.facebook.com/utsabsarker.arup" target="_blank" rel="noopener noreferrer">Utsab Sarker</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION FLAGS & ENDPOINT
+    // Set ENABLE_BKASH_PAYMENT = true when you want to show Bkash option.
+    // While false, no payment option selector is shown; user sees direct CR pay text.
+    // =========================================================================
+    const ENABLE_BKASH_PAYMENT = false;
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyka26ovC2aQoS6S9HU-tVuDteZntm1UY5JCru1lLfybro4VqZRikdfo9DXD4bnCeX/exec";
+    const CONTACT_NUMBER_RAW = "01577437152";
+
+    let currentPaymentMethod = ENABLE_BKASH_PAYMENT ? "Bkash" : "Hand Cash";
+
+    // ---------------- Date & Time Formatter (04 December 2026; 22:17 PM) ----------------
+    const MONTH_NAMES_FULL = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    function formatDisplayDate(rawDate) {
+      if (!rawDate) return "";
+      const str = String(rawDate).trim();
+
+      const monthMap = {
+        jan: "January", feb: "February", mar: "March", apr: "April",
+        may: "May", jun: "June", jul: "July", aug: "August",
+        sep: "September", oct: "October", nov: "November", dec: "December"
+      };
+      const mAlpha = str.match(/^(\d{1,2})[-\/\s]([A-Za-z]{3,9})[-\/\s](\d{4})/);
+      if (mAlpha) {
+        const day = mAlpha[1].padStart(2, "0");
+        const monKey = mAlpha[2].slice(0, 3).toLowerCase();
+        const monthFull = monthMap[monKey] || mAlpha[2];
+        return `${day} ${monthFull} ${mAlpha[3]}`;
+      }
+
+      const mNum = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (mNum) {
+        const day = mNum[1].padStart(2, "0");
+        const monthIdx = parseInt(mNum[2], 10) - 1;
+        const monthFull = MONTH_NAMES_FULL[monthIdx] || mNum[2];
+        return `${day} ${monthFull} ${mNum[3]}`;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        const day = String(parsed.getDate()).padStart(2, "0");
+        const monthFull = MONTH_NAMES_FULL[parsed.getMonth()];
+        const year = parsed.getFullYear();
+        return `${day} ${monthFull} ${year}`;
+      }
+
+      return str;
+    }
+
+    function formatDisplayTime(rawTime) {
+      if (!rawTime) return "";
+      const str = String(rawTime).trim();
+
+      let hours = null;
+      let minutes = null;
+
+      if (str.includes("T") && (str.endsWith("Z") || /[+-]\d{2}:?\d{2}$/.test(str))) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          hours = d.getHours();
+          minutes = d.getMinutes();
+        }
+      }
+
+      if (hours === null) {
+        const tMatch = str.match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?/i);
+        if (tMatch) {
+          hours = parseInt(tMatch[1], 10);
+          minutes = parseInt(tMatch[2], 10);
+          const mer = tMatch[3] ? tMatch[3].toUpperCase() : null;
+          if (mer === "PM" && hours < 12) hours += 12;
+          if (mer === "AM" && hours === 12) hours = 0;
+        }
+      }
+
+      if (hours !== null && minutes !== null) {
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(minutes).padStart(2, "0");
+        const ampm = hours >= 12 ? "PM" : "AM";
+        return `${hh}:${mm} ${ampm}`;
+      }
+
+      return str;
+    }
+
+    function formatDateTimeCombined(rawDate, rawTime) {
+      const dPart = formatDisplayDate(rawDate);
+      const tPart = formatDisplayTime(rawTime);
+      if (dPart && tPart) return `${dPart}; ${tPart}`;
+      return dPart || tPart || "";
+    }
+
+    // ---------------- 3-Dot Menu Toggle ----------------
+    const menuToggle = document.getElementById("menuToggle");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropdownMenu.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      dropdownMenu.classList.remove("show");
+    });
+
+    // ---------------- Navigation Between Sections ----------------
+    function navigateTo(page) {
+      dropdownMenu.classList.remove("show");
+
+      document.getElementById("homeSection").classList.add("section-hidden");
+      document.getElementById("orderSection").classList.add("section-hidden");
+      document.getElementById("viewSection").classList.add("section-hidden");
+
+      if (page === "home") {
+        document.getElementById("homeSection").classList.remove("section-hidden");
+      } else if (page === "order") {
+        document.getElementById("orderSection").classList.remove("section-hidden");
+        document.getElementById("orderFormContainer").classList.remove("section-hidden");
+        document.getElementById("orderSuccessBox").classList.add("section-hidden");
+        document.getElementById("sleeveType").value = "";
+        applyBkashVisibility();
+        updatePricing();
+      } else if (page === "view") {
+        document.getElementById("viewSection").classList.remove("section-hidden");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------------- Slider with Auto-Scroll + Hand Scrolling ----------------
+    const sliderTrack = document.getElementById("sliderTrack");
+    const slideItems = document.querySelectorAll(".slide-item");
+    const dotsContainer = document.getElementById("sliderDots");
+    let currentSlide = 0;
+    let isDragging = false;
+    let startX = 0;
+    let scrollStartLeft = 0;
+
+    slideItems.forEach((_, index) => {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (index === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function updateDots(index) {
+      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+      currentSlide = index;
+    }
+
+    function goToSlide(index) {
+      const safeIndex = ((index % slideItems.length) + slideItems.length) % slideItems.length;
+      sliderTrack.scrollTo({
+        left: safeIndex * sliderTrack.clientWidth,
+        behavior: "smooth"
+      });
+      updateDots(safeIndex);
+    }
+
+    sliderTrack.addEventListener("scroll", () => {
+      if (sliderTrack.clientWidth > 0) {
+        const idx = Math.round(sliderTrack.scrollLeft / sliderTrack.clientWidth);
+        if (idx !== currentSlide && idx >= 0 && idx < slideItems.length) {
+          updateDots(idx);
+        }
+      }
+    });
+
+    sliderTrack.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      startX = e.pageX - sliderTrack.offsetLeft;
+      scrollStartLeft = sliderTrack.scrollLeft;
+    });
+
+    sliderTrack.addEventListener("mouseleave", () => {
+      isDragging = false;
+    });
+
+    sliderTrack.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+
+    sliderTrack.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - sliderTrack.offsetLeft;
+      const walk = (x - startX) * 1.3;
+      sliderTrack.scrollLeft = scrollStartLeft - walk;
+    });
+
+    setInterval(() => {
+      if (!isDragging && !document.getElementById("homeSection").classList.contains("section-hidden")) {
+        goToSlide((currentSlide + 1) % slideItems.length);
+      }
+    }, 3000);
+
+    // ---------------- Sleeve Info Modal ----------------
+    function openSleeveInfoModal() {
+      document.getElementById("sleeveInfoModal").classList.add("open");
+    }
+
+    function closeSleeveInfoModal() {
+      document.getElementById("sleeveInfoModal").classList.remove("open");
+    }
+
+    // ---------------- Numeric Length Caps & Auto Uppercase ----------------
+    const classRollInput = document.getElementById("classRoll");
+    classRollInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 9);
+    });
+
+    const searchRollInput = document.getElementById("searchRoll");
+    searchRollInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 9);
+    });
+
+    const mobileNumberInput = document.getElementById("mobileNumber");
+    mobileNumberInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 11);
+    });
+
+    const whatsappNumberInput = document.getElementById("whatsappNumber");
+    whatsappNumberInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 11);
+    });
+
+    const searchMobileInput = document.getElementById("searchMobile");
+    searchMobileInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 11);
+    });
+
+    const tshirtNumberInput = document.getElementById("tshirtNumber");
+    tshirtNumberInput.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "");
+    });
+
+    const displayNameInput = document.getElementById("displayName");
+    displayNameInput.addEventListener("input", function () {
+      this.value = this.value.replace(/[^a-zA-Z\s]/g, "").toUpperCase();
+    });
+
+    // ---------------- Pricing & Payment Visibility ----------------
+    function applyBkashVisibility() {
+      const directBox = document.getElementById("directCrPaymentBox");
+      const bkashFeature = document.getElementById("bkashFeatureWrapper");
+      const senderBkash = document.getElementById("senderBkash");
+      const trxId = document.getElementById("trxId");
+      const paidAmount = document.getElementById("paidAmount");
+
+      if (ENABLE_BKASH_PAYMENT) {
+        directBox.classList.add("section-hidden");
+        bkashFeature.classList.remove("section-hidden");
+        selectPaymentMethod(currentPaymentMethod || "Bkash");
+      } else {
+        currentPaymentMethod = "Hand Cash";
+        directBox.classList.remove("section-hidden");
+        bkashFeature.classList.add("section-hidden");
+        senderBkash.required = false;
+        trxId.required = false;
+        paidAmount.required = false;
+      }
+    }
+
+    function updatePricing() {
+      const sleeve = document.getElementById("sleeveType").value;
+      const paymentSection = document.getElementById("paymentSectionBlock");
+
+      if (!sleeve) {
+        paymentSection.classList.add("section-hidden");
+        return;
+      }
+
+      paymentSection.classList.remove("section-hidden");
+      const amount = sleeve === "Full Sleeve" ? 400 : 350;
+
+      document.getElementById("selectedSleeveLabel").textContent = sleeve;
+      document.getElementById("baseAmountText").textContent = amount + " tk";
+      document.getElementById("crPayableAmountText").textContent = amount;
+      document.getElementById("bkashTotalAmount").textContent = amount + " tk";
+      document.getElementById("bkashInstructionAmount").textContent = amount + " tk";
+      document.getElementById("handCashAmountText").textContent = amount + " tk";
+    }
+
+    function selectPaymentMethod(method) {
+      if (!ENABLE_BKASH_PAYMENT) {
+        currentPaymentMethod = "Hand Cash";
+        return;
+      }
+
+      currentPaymentMethod = method;
+      const optBkash = document.getElementById("optBkash");
+      const optHandCash = document.getElementById("optHandCash");
+      const bkashBox = document.getElementById("bkashDetailsContainer");
+      const handCashBox = document.getElementById("handCashDetailsContainer");
+
+      const senderBkash = document.getElementById("senderBkash");
+      const trxId = document.getElementById("trxId");
+      const paidAmount = document.getElementById("paidAmount");
+
+      if (method === "Bkash") {
+        optBkash.classList.add("selected-bkash");
+        optHandCash.classList.remove("selected-cash");
+        bkashBox.classList.remove("section-hidden");
+        handCashBox.classList.add("section-hidden");
+
+        senderBkash.required = true;
+        trxId.required = true;
+        paidAmount.required = true;
+      } else {
+        optHandCash.classList.add("selected-cash");
+        optBkash.classList.remove("selected-bkash");
+        handCashBox.classList.remove("section-hidden");
+        bkashBox.classList.add("section-hidden");
+
+        senderBkash.required = false;
+        trxId.required = false;
+        paidAmount.required = false;
+      }
+    }
+
+    // ---------------- Copy Number ----------------
+    function copyBkashNumber() {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CONTACT_NUMBER_RAW).then(() => {
+          showCopyFeedback();
+        }).catch(() => {
+          fallbackCopyText(CONTACT_NUMBER_RAW);
+        });
+      } else {
+        fallbackCopyText(CONTACT_NUMBER_RAW);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      textArea.style.top = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        document.execCommand("copy");
+        showCopyFeedback();
+      } catch (err) {
+        alert("Copy failed. Please manually copy: " + text);
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    function showCopyFeedback() {
+      const copyBtn = document.getElementById("copyBtn");
+      const btnText = document.getElementById("copyBtnText");
+      const copyIcon = document.getElementById("copyIcon");
+
+      copyBtn.classList.add("copied");
+      copyIcon.className = "fa-solid fa-check";
+      btnText.textContent = "Copied!";
+
+      setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyIcon.className = "fa-regular fa-copy";
+        btnText.textContent = "Copy Number";
+      }, 2000);
+    }
+
+    // ---------------- Form Submission to Google Apps Script ----------------
+    document.getElementById("tshirtOrderForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const roll = document.getElementById("classRoll").value.trim();
+      const mobile = document.getElementById("mobileNumber").value.trim();
+
+      const rollRegex = /^(2024|2025)\d{5}$/;
+      if (!rollRegex.test(roll)) {
+        alert("Class Roll must be exactly 9 digits and start with 2024 or 2025.");
+        classRollInput.focus();
+        return;
+      }
+
+      const mobileRegex = /^\d{11}$/;
+      if (!mobileRegex.test(mobile)) {
+        alert("Mobile Number must be exactly 11 digits.");
+        mobileNumberInput.focus();
+        return;
+      }
+
+      if (!document.getElementById("sleeveType").value) {
+        alert("Please select a Sleeve Type first.");
+        document.getElementById("sleeveType").focus();
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitOrderBtn");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting Order...';
+
+      const useBkash = ENABLE_BKASH_PAYMENT && currentPaymentMethod === "Bkash";
+
+      const payload = {
+        action: "submitOrder",
+        name: document.getElementById("fullName").value.trim(),
+        classRoll: roll,
+        session: document.getElementById("academicSession").value,
+        gender: document.getElementById("gender").value,
+        mobile: mobile,
+        whatsapp: document.getElementById("whatsappNumber").value.trim(),
+        displayName: document.getElementById("displayName").value.trim().toUpperCase(),
+        tshirtNumber: document.getElementById("tshirtNumber").value.trim(),
+        tshirtSize: document.getElementById("tshirtSize").value,
+        sleeveType: document.getElementById("sleeveType").value,
+        paymentMethod: useBkash ? "Bkash" : "Hand Cash",
+        bkashNumber: useBkash ? document.getElementById("senderBkash").value.trim() : "",
+        trxId: useBkash ? document.getElementById("trxId").value.trim() : "",
+        paidAmount: useBkash ? document.getElementById("paidAmount").value.trim() : 0
+      };
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById("orderFormContainer").classList.add("section-hidden");
+          const successBox = document.getElementById("orderSuccessBox");
+          const msgEl = document.getElementById("successMessageText");
+
+          if (useBkash) {
+            msgEl.innerHTML = `Thank you! Your order has been submitted successfully. Your order will be confirmed within 24 hours after verifying your payment details.<br><br>To check the current status of your order, click the <strong>View Order</strong> button from the menu.`;
+          } else {
+            msgEl.innerHTML = `Thank you! Your order has been submitted successfully. Your order will be confirmed once you submit the payment to the Class Representative.<br><br>To check the current status of your order, click the <strong>View Order</strong> button from the website menu bar.`;
+          }
+
+          successBox.classList.remove("section-hidden");
+          this.reset();
+          document.getElementById("sleeveType").value = "";
+          applyBkashVisibility();
+          updatePricing();
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          alert("Error submitting order: " + result.message);
+        }
+      } catch (error) {
+        alert("Network error! Please check your internet connection and try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Order';
+      }
+    });
+
+    // ---------------- Search & View Order ----------------
+    document.getElementById("searchOrderForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const roll = document.getElementById("searchRoll").value.trim();
+      const mobile = document.getElementById("searchMobile").value.trim();
+      const resultsContainer = document.getElementById("orderResultsContainer");
+
+      if (!/^(2024|2025)\d{5}$/.test(roll)) {
+        alert("Please enter a valid 9-digit Class Roll starting with 2024 or 2025.");
+        return;
+      }
+
+      if (!/^\d{11}$/.test(mobile)) {
+        alert("Please enter a valid 11-digit Mobile Number.");
+        return;
+      }
+
+      const searchBtn = document.getElementById("searchOrderBtn");
+      searchBtn.disabled = true;
+      searchBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+      resultsContainer.innerHTML = "";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "searchOrder",
+            classRoll: roll,
+            mobile: mobile
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success && result.orders.length > 0) {
+          result.orders.forEach((order) => {
+            let statusClass = "status-pending";
+            const st = (order.status || "Pending").toLowerCase();
+            if (st === "confirmed") statusClass = "status-confirmed";
+            else if (st === "rejected") statusClass = "status-rejected";
+            else if (st === "ready for delivery") statusClass = "status-ready";
+            else if (st === "delivered") statusClass = "status-delivered";
+
+            const formattedSubDateTime = formatDateTimeCombined(order.submissionDate, order.time);
+            const formattedStatusDate = formatDisplayDate(order.statusUpdateDate || order.submissionDate);
+            const isBkashOrder = (order.paymentMethod || "").toLowerCase() === "bkash";
+
+            const bkashFieldsHtml = isBkashOrder
+              ? `
+                <div class="detail-box"><span>Bkash Number</span><strong>${order.bkashNumber || "N/A"}</strong></div>
+                <div class="detail-box"><span>Trx ID</span><strong>${order.trxId || "N/A"}</strong></div>
+              `
+              : "";
+
+            const card = document.createElement("div");
+            card.className = "order-result-card";
+            card.innerHTML = `
+              <div class="status-banner ${statusClass}">
+                <div>
+                  <div style="font-size:0.8rem; font-weight:600; opacity:0.85;">ORDER STATUS</div>
+                  <div class="status-badge-pill">${order.status}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.8rem; font-weight:600; opacity:0.85;">STATUS UPDATE DATE</div>
+                  <div style="font-weight:700;">${formattedStatusDate}</div>
+                </div>
+              </div>
+
+              <div class="details-grid">
+                <div class="detail-box"><span>Submission Date & Time</span><strong>${formattedSubDateTime}</strong></div>
+                <div class="detail-box"><span>Full Name</span><strong>${order.name}</strong></div>
+                <div class="detail-box"><span>Class Roll</span><strong>${order.classRoll}</strong></div>
+                <div class="detail-box"><span>Academic Session</span><strong>${order.session || "N/A"}</strong></div>
+                <div class="detail-box"><span>Gender</span><strong>${order.gender}</strong></div>
+                <div class="detail-box"><span>Mobile Number</span><strong>${order.mobile}</strong></div>
+                <div class="detail-box"><span>WhatsApp Number</span><strong>${order.whatsapp}</strong></div>
+                <div class="detail-box"><span>Display Name</span><strong>${order.displayName}</strong></div>
+                <div class="detail-box"><span>T-Shirt Number</span><strong>${order.tshirtNumber}</strong></div>
+                <div class="detail-box"><span>T-Shirt Size</span><strong>${order.tshirtSize}</strong></div>
+                <div class="detail-box"><span>Sleeve Type</span><strong>${order.sleeveType}</strong></div>
+                <div class="detail-box"><span>Payment Method</span><strong>${order.paymentMethod}</strong></div>
+                ${bkashFieldsHtml}
+                <div class="detail-box"><span>Paid Amount</span><strong>${order.paidAmount} BDT</strong></div>
+              </div>
+
+              <div class="admin-note-box">
+                <span style="font-size:0.8rem; font-weight:700; color:var(--primary); display:block; margin-bottom:4px;">ADMIN NOTE / REASON:</span>
+                <p style="font-size:0.94rem; color:var(--text);">${order.adminNote || "No note available yet."}</p>
+              </div>
+            `;
+            resultsContainer.appendChild(card);
+          });
+        } else {
+          resultsContainer.innerHTML = `
+            <div class="order-result-card" style="text-align:center; color:#b91c1c;">
+              <i class="fa-solid fa-circle-exclamation" style="font-size:2rem; margin-bottom:10px;"></i>
+              <h4>No Order Found</h4>
+              <p style="font-size:0.92rem; margin-top:6px;">Please verify that your 9-digit Class Roll and 11-digit Mobile Number match the ones used during order submission.</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        alert("Failed to fetch order details. Please try again.");
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Search Order';
+      }
+    });
+
+    // Initialize defaults on load
+    applyBkashVisibility();
+    updatePricing();
+  </script>
+</body>
+</html>
